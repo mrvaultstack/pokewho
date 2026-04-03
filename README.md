@@ -1,16 +1,26 @@
-# React + Vite
+# pokeWHO? 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Um divertido jogo de adivinhação nostálgico baseado no clássico "Quem é esse Pokémon?", construído com React e integrado à PokéAPI. Tente adivinhar o Pokémon correto antes que o tempo acabe e complete sua Pokédex de Kanto!
 
-Currently, two official plugins are available:
+**[Jogue agora mesmo clicando aqui!](https://pokewho-rho.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Interface Nostálgica:** Design exclusivo simulando um console portátil estilo GAMEBOY, feito 100% com CSS (sem imagens de fundo).
+* **Consumo de API Real:** Integração sincronizada com [PokéAPI](https://pokeapi.co/) para buscar dados e sprites de todos os 151 Pokémon originais.
+* **Cronômetro Dinâmico:** Você tem 15 segundos para adivinhar! O tempo é gerenciado usando o ciclo de vida do React (`useEffect`).
+* **Sistema de Streak e Pokédex:** O jogo rastreia sua sequência de acertos e salva os Pokémon capturados no `localStorage` do navegador.
+* **Modal Interativo:** Visualize sua coleção de Pokémon capturados diretamente em um modal dinâmico.
+* **Design Responsivo:** A interface se adapta perfeitamente a telas de celulares e desktops.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologias Utilizadas
+
+* **[React](https://reactjs.org/)** (Hooks: `useState`, `useEffect`, `useRef`, `useCallback`)
+* **[Vite](https://vitejs.dev/)** (Ferramenta de build rápida)
+* **CSS3** (Flexbox, Grid, Animações Keyframes, Media Queries)
+* **JavaScript** (ES6+, Promises, Fetch API)
+
