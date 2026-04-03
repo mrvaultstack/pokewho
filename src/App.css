@@ -1,0 +1,122 @@
+/* Mundo fora do console */
+.world-container {
+  width: 100vw;
+  height: 100vh;
+  background: #87CEEB;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Nuvens (Agora tem 4) */
+.cloud { position: absolute; opacity: 0.8; user-select: none; }
+.c1 { top: 15%; left: -10%; font-size: 60px; animation: moveRight 35s infinite linear; }
+.c2 { top: 25%; right: -10%; font-size: 50px; animation: moveLeft 28s infinite linear; }
+.c3 { top: 45%; left: -15%; font-size: 40px; opacity: 0.5; animation: moveRight 45s infinite linear; }
+.c4 { top: 5%; right: -20%; font-size: 70px; opacity: 0.6; animation: moveLeft 50s infinite linear; }
+
+@keyframes moveRight { from { transform: translateX(0); left: -20vw; } to { transform: translateX(120vw); left: 100vw; } }
+@keyframes moveLeft { from { transform: translateX(0); right: -20vw; } to { transform: translateX(-120vw); right: 100vw; } }
+
+.grass-floor {
+  position: absolute; bottom: 0; width: 100%; height: 15vh;
+  background: #2ecc71; border-top: 6px solid #27ae60; z-index: 1;
+}
+
+/* O Console */
+.pokedex-case {
+  background: #e74c3c; width: 350px; height: 620px;
+  border: 6px solid #222; border-radius: 15px 15px 80px 15px; 
+  padding: 25px; display: flex; flex-direction: column;
+  box-shadow: 15px 15px 0 rgba(0,0,0,0.15), inset -8px -8px 0 rgba(0,0,0,0.1);
+  z-index: 10;
+  transform-origin: center center; /* Importante para o celular! */
+}
+
+.top-info { display: flex; justify-content: space-between; font-size: 10px; color: white; text-shadow: 2px 2px 0 #000; margin-bottom: 15px; }
+
+.screen-frame { background: #333; padding: 15px; border-radius: 8px 8px 30px 8px; border: 4px solid #1a1a1a; box-shadow: inset 0 0 10px #000; }
+
+.screen-display { background: #98b088; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px inset #7a8e6d; position: relative; }
+
+.game-msg { font-size: 8px; color: #2d3627; position: absolute; top: 15px; }
+
+.pokemon-box { height: 110px; display: flex; align-items: center; justify-content: center; margin-top: 15px; }
+.pkmn-sprite { width: 130px; image-rendering: pixelated; filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.1)); }
+.silhouette { filter: brightness(0) contrast(100%); }
+
+.loader { width: 30px; height: 30px; border: 4px solid #2d3627; border-radius: 50%; border-top-color: transparent; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Botões de Opção */
+.buttons-area { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 35px; }
+.option-btn { background: #ecf0f1; color: #2c3e50; border: none; padding: 20px 5px; font-size: 9px; font-family: 'Press Start 2P', cursive; border-bottom: 5px solid #bdc3c7; border-radius: 6px; cursor: pointer; transition: transform 0.1s; }
+.option-btn:active:not(:disabled) { transform: translateY(4px); border-bottom: 1px solid #bdc3c7; }
+.option-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* Barra de Navegação */
+.bottom-nav { display: flex; justify-content: space-between; margin-top: auto; padding: 0 10px; }
+.nav-square { width: 42px; height: 42px; background: #34495e; border: 4px solid #222; border-radius: 4px; color: white; display: flex; justify-content: center; align-items: center; font-size: 12px; box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3); font-family: 'Press Start 2P', cursive; cursor: pointer; }
+.nav-square.active { background: #f1c40f; color: #000; border-color: #222; transition: 0.1s; }
+.nav-square.active:active { transform: scale(0.9); } /* Efeito de clique */
+.author { font-size: 6px; color: rgba(255, 255, 255, 0.4); text-align: center; margin-top: 15px; }
+
+/* 🌟 JANELA DA POKÉDEX (MODAL) */
+.modal-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); z-index: 100;
+  display: flex; justify-content: center; align-items: center;
+}
+
+.modal-content {
+  background: #f1f2f6; width: 90%; max-width: 320px; max-height: 80vh;
+  border: 4px solid #222; border-radius: 10px; padding: 20px;
+  position: relative; display: flex; flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.close-btn {
+  position: absolute; top: -10px; right: -10px;
+  background: #e74c3c; color: white; border: 3px solid #222;
+  width: 35px; height: 35px; border-radius: 50%;
+  font-family: 'Press Start 2P', cursive; font-size: 10px;
+  cursor: pointer; box-shadow: 2px 2px 0 #000;
+}
+
+.modal-title { font-size: 10px; text-align: center; color: #222; margin-bottom: 10px; }
+.modal-subtitle { font-size: 7px; text-align: center; color: #555; margin-bottom: 15px; }
+
+.dex-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  overflow-y: auto; padding-right: 5px; max-height: 50vh;
+}
+
+/* Scrollbar Bonitinha para a Pokédex */
+.dex-grid::-webkit-scrollbar { width: 5px; }
+.dex-grid::-webkit-scrollbar-thumb { background: #e74c3c; border-radius: 5px; }
+
+.dex-item {
+  background: #fff; border: 2px solid #ddd; border-radius: 5px;
+  display: flex; flex-direction: column; align-items: center; padding: 5px;
+}
+.dex-item img { width: 60px; image-rendering: pixelated; }
+.dex-item span { font-size: 6px; color: #888; margin-top: 5px; }
+.empty-dex { font-size: 8px; text-align: center; grid-column: span 3; color: #999; margin-top: 20px; }
+
+
+/* 📱 A MÁGICA DA RESPONSIVIDADE (MOBILE) */
+/* Se a tela for pequena, o console vai dar um "zoom out" sozinho! */
+@media (max-width: 400px) {
+  .pokedex-case { transform: scale(0.85); }
+}
+@media (max-width: 330px) {
+  .pokedex-case { transform: scale(0.75); }
+}
+@media (max-height: 700px) {
+  .pokedex-case { transform: scale(0.85); }
+}
+@media (max-height: 550px) {
+  .pokedex-case { transform: scale(0.7); }
+}
